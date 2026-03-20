@@ -1,0 +1,13 @@
+*.log
+*.tmp
+.gradle/
+build/
+!src/main/resources/
+!src/test/resources/
+.idea/
+*.iml
+out/
+*.class
+*.jar
+*.war
+*.ear
