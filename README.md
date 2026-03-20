@@ -1,39 +1,37 @@
-# API Mock Amadita
+# API Amadita Mock Prueba
 
-This project is an API automation framework for testing the Amadita Mock API using Java 17, Gradle, and various testing libraries.
+## Descripción
+Este proyecto implementa un framework de automatización para pruebas de APIs REST utilizando Java 17, Gradle, JUnit 5, Cucumber, RestAssured, Allure, WireMock y Pact. El objetivo es simular y probar los endpoints del servicio de autenticación de la API de Amadita utilizando un servidor mock.
 
-## Features
-- Mock server setup using WireMock
-- API testing with RestAssured
-- Behavior-driven development (BDD) with Cucumber
-- Test reporting with Allure
-- Logging with Log4j2
-- JSON Schema Validation
-- OWASP Security Testing
-- Multi-environment support
-
-## Requirements
+## Requisitos
 - Java 17
 - Gradle
+- Windows 11
 
-## Setup
-1. Clone the repository.
-2. Run `gradle build` to install dependencies.
-3. Run `gradle test` to execute tests.
-4. Generate Allure report using `gradle allureServe`.
+## Instalación
+1. Clona este repositorio.
+2. Ejecuta `gradle build` para compilar el proyecto.
+3. Ejecuta `gradle test` para correr las pruebas.
 
-## Project Structure
-- `src/main/java`: Contains the main application code.
-- `src/test/java`: Contains test code.
-- `src/test/resources`: Contains test resources such as feature files and JSON schemas.
+## Estructura del Proyecto
+- `src/main/java`: Contiene la lógica principal del framework.
+- `src/test/java`: Contiene las pruebas automatizadas.
+- `src/test/resources`: Contiene archivos de configuración y datos de prueba.
 
-## Running Tests
-To run tests, execute:
+## Ejecución
+Para ejecutar las pruebas, utiliza el comando:
 ```
 gradle test
 ```
 
-To view the Allure report:
+## Reportes
+Los reportes de Allure se generan automáticamente en la carpeta `build/allure-results`. Para visualizar los reportes, ejecuta:
 ```
-gradle allureServe
+allure serve build/allure-results
 ```
+
+## Mock Server
+El servidor mock utiliza WireMock y se configura dinámicamente en las pruebas. Todos los endpoints apuntan a `http://localhost:{puerto dinámico}`.
+
+## Contacto
+Para más información, contacta al equipo de QA.

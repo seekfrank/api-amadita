@@ -1,18 +1,22 @@
-package com.amadita.mock;
+package com.amadita.mock.config;
 
-import com.github.tomakehurst.wiremock.WireMockServer;
-import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.wiremock.WireMockServer;
+import org.wiremock.core.WireMockConfiguration;
 
 public class MockServerConfig {
+
     private static WireMockServer wireMockServer;
+
+    public static String getBaseUrl() {
+        return "http://localhost:" + wireMockServer.getOptions().portNumber();
+    }
 
     @BeforeAll
     public static void startServer() {
         wireMockServer = new WireMockServer(WireMockConfiguration.wireMockConfig().dynamicPort());
         wireMockServer.start();
-        System.setProperty("mock.server.port", String.valueOf(wireMockServer.port()));
     }
 
     @AfterAll
@@ -20,9 +24,5 @@ public class MockServerConfig {
         if (wireMockServer != null) {
             wireMockServer.stop();
         }
-    }
-
-    public static WireMockServer getWireMockServer() {
-        return wireMockServer;
     }
 }
