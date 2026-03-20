@@ -1,0 +1,15 @@
+*.log
+*.tmp
+.gradle/
+build/
+.idea/
+*.iml
+out/
+*.class
+*.jar
+*.war
+*.ear
+*.ipr
+*.iws
+*.swp
+*.DS_Store
