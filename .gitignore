@@ -1,0 +1,11 @@
+build/
+.gradle/
+*.log
+*.tmp
+*.bak
+*.swp
+.idea/
+*.iml
+out/
+allure-results/
+allure-report/
