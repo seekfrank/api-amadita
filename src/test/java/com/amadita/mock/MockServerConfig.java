@@ -6,17 +6,18 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 
 public class MockServerConfig {
+
     private static WireMockServer wireMockServer;
 
     @BeforeAll
-    public static void startServer() {
+    public static void startMockServer() {
         wireMockServer = new WireMockServer(WireMockConfiguration.wireMockConfig().dynamicPort());
         wireMockServer.start();
         System.setProperty("mock.server.port", String.valueOf(wireMockServer.port()));
     }
 
     @AfterAll
-    public static void stopServer() {
+    public static void stopMockServer() {
         if (wireMockServer != null) {
             wireMockServer.stop();
         }

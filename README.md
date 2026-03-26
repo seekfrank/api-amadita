@@ -1,39 +1,41 @@
-# API Mock Amadita
+# API Amadita v1
 
-This project is an API automation framework for testing the Amadita Mock API using Java 17, Gradle, and various testing libraries.
+This project is a QA automation framework for testing the Amadita API using Java 17, Gradle, JUnit 5, Cucumber, RestAssured, and WireMock.
 
 ## Features
-- Mock server setup using WireMock
-- API testing with RestAssured
-- Behavior-driven development (BDD) with Cucumber
-- Test reporting with Allure
-- Logging with Log4j2
-- JSON Schema Validation
-- OWASP Security Testing
-- Multi-environment support
+- Mock server setup with WireMock 3.x.
+- Service layer abstraction for API calls.
+- Stubs for mocking API responses.
+- Multi-environment support.
+- Logging with Log4j2.
+- Allure reporting.
 
-## Requirements
+## Prerequisites
 - Java 17
 - Gradle
 
 ## Setup
 1. Clone the repository.
-2. Run `gradle build` to install dependencies.
-3. Run `gradle test` to execute tests.
-4. Generate Allure report using `gradle allureServe`.
-
-## Project Structure
-- `src/main/java`: Contains the main application code.
-- `src/test/java`: Contains test code.
-- `src/test/resources`: Contains test resources such as feature files and JSON schemas.
+2. Run `gradle build` to build the project.
+3. Run tests with `gradle test`.
 
 ## Running Tests
-To run tests, execute:
-```
-gradle test
-```
+- Tests are located in `src/test/java/com/amadita/tests`.
+- Mock server is automatically started and stopped during test execution.
 
-To view the Allure report:
-```
-gradle allureServe
-```
+## Reporting
+- Allure reports are generated after test execution. Use `gradle allureServe` to view the report.
+
+## Mock Server
+- WireMock is used to simulate API responses.
+- Stubs are defined in `APIAmaditav1MockStubs.java`.
+
+## Configuration
+- Update `config.properties` for environment-specific configurations.
+
+## Contributing
+- Follow the coding standards and guidelines provided in the project documentation.
+- Ensure all tests pass before submitting a pull request.
+
+## License
+This project is licensed under the MIT License.
